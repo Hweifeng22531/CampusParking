@@ -1,0 +1,23 @@
+# 构建输出
+build/
+build*/
+*.o
+*.obj
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+debug/
+release/
+
+# Qt Creator 本地设置
+*.user
+*.user.*
+.qtcreator/
+
+# 运行数据
+*.db
+*.db-wal
+*.db-shm
+server.log
+.tmp/
