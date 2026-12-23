@@ -80,14 +80,30 @@ SpotFilterProxy::SpotFilterProxy(QObject *parent)
 
 void SpotFilterProxy::setAreaFilter(const QString &area)
 {
+    if (m_area == area)
+        return;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+    beginFilterChange();               // Qt 6.10+ 新 API，替代已弃用的 invalidateFilter()
+    m_area = area;
+    endFilterChange();
+#else
     m_area = area;
     invalidateFilter();
+#endif
 }
 
 void SpotFilterProxy::setStateFilter(const QString &state)
 {
+    if (m_state == state)
+        return;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+    beginFilterChange();
+    m_state = state;
+    endFilterChange();
+#else
     m_state = state;
     invalidateFilter();
+#endif
 }
 
 bool SpotFilterProxy::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
