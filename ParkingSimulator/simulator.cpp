@@ -40,6 +40,8 @@ void ParkingSimulator::printHelp()
         "  occupy  A-03        把 A-03 设为占用\n"
         "  leave   A-03        把 A-03 设为空闲\n"
         "  reserve A-03 5      预约 A-03 5 分钟\n"
+        "  hold    A-03        锁定 A-03（不参与随机进出，便于做超时占用测试）\n"
+        "  unhold  A-03        解除锁定\n"
         "  status              打印全部车位状态\n"
         "  quit                退出模拟器\n"
         "======================================================");
@@ -145,8 +147,8 @@ void ParkingSimulator::tick()
             continue;
         }
 
-        // 随机模拟车辆进出：每车位每秒 1.5% 概率变一次
-        if (s.state != QStringLiteral("reserved")) {
+        // 随机模拟车辆进出：每车位每秒 1.5% 概率变一次（held 的车位不参与）
+        if (!s.held && s.state != QStringLiteral("reserved")) {
             const int dice = QRandomGenerator::global()->bounded(1000);
             if (dice < 15) {
                 const QString next = (s.state == QStringLiteral("free"))
@@ -274,6 +276,12 @@ void ParkingSimulator::handleLine(const QString &line)
         s.lastBeat = Parking::nowMs();
         sendTelemetry(s);
         qInfo().noquote() << QStringLiteral("[模拟器] %1 已恢复上报").arg(id);
+    } else if (cmd == QStringLiteral("hold")) {
+        s.held = true;
+        qInfo().noquote() << QStringLiteral("[模拟器] %1 已锁定（不再随机变化）").arg(id);
+    } else if (cmd == QStringLiteral("unhold")) {
+        s.held = false;
+        qInfo().noquote() << QStringLiteral("[模拟器] %1 已解除锁定").arg(id);
     } else if (cmd == QStringLiteral("occupy")) {
         setState(s, QStringLiteral("occupied"));
     } else if (cmd == QStringLiteral("leave")) {

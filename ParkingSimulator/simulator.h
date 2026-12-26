@@ -16,6 +16,7 @@ struct SimSpot {
     QString state = QStringLiteral("free");   // free / occupied / reserved
     qint64  reservedUntil = 0;
     bool    silent = false;                   // true = 模拟离线：不再发任何消息
+    bool    held = false;                     // true = 锁定状态，不参与随机车辆进出（便于复现测试）
     int     seq = 0;                          // 每个节点的消息序号
     qint64  lastBeat = 0;
 };
