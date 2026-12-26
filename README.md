@@ -123,3 +123,9 @@ CampusParking/
 - PARKING_SHOT=<目录>：启动后把 5 个页签各存一张 PNG 然后退出；
 - PARKING_SHOT_DELAY=<ms>：截图前等待时长（默认 5000）；
 - PARKING_AUTOTEST=<车位号>：4 秒后自动选中该车位并点击“预约该车位”。
+## 交付物
+
+- 报告、源码 zip、Release 可执行程序在 `C:\Users\22531\AI\QT\交付\`；
+- 证据索引见 `docs/交付物与证据索引.md`；
+- 答辩准备见 `docs/答辩准备.md`；
+- 报告生成脚本在 `tools/`（make_course_report.py、make_gantt.py、make_arch.py、package.py）。
