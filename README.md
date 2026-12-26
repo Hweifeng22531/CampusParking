@@ -108,3 +108,18 @@ CampusParking/
 | 模拟器进程 | 24 个虚拟节点的状态机、心跳、命令应答（独立进程） |
 
 共享的客户端列表由 `QMutex` 保护；广播时锁内只拷贝快照，锁外用 `QMetaObject::invokeMethod(..., Qt::QueuedConnection)` 投递。
+
+## 文档与截图（docs/）
+
+- docs/2024414290212-胡炜烽-...-课程设计报告.docx —— 课程设计报告（13 页，五章）
+- docs/开发计划甘特图.xlsx —— 开发计划甘特图
+- docs/测试记录.md —— T01–T07 测试记录
+- docs/AI使用记录.md —— AI 工具使用与问题分析
+- docs/Release使用说明.md —— 可执行程序使用说明
+- docs/screenshots/ —— 系统架构图与 5 张界面截图
+
+## 自测用的环境变量（不影响正常使用）
+
+- PARKING_SHOT=<目录>：启动后把 5 个页签各存一张 PNG 然后退出；
+- PARKING_SHOT_DELAY=<ms>：截图前等待时长（默认 5000）；
+- PARKING_AUTOTEST=<车位号>：4 秒后自动选中该车位并点击“预约该车位”。
